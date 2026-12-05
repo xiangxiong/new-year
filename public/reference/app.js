@@ -1,4 +1,4 @@
-/* NewYear.app – My 12 Grapes */
+/* NewYear.fun – My 12 Grapes */
 (function () {
   'use strict';
   var d = document, W = window;
@@ -20,7 +20,7 @@
   var LOCK = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B1203" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
   var CHK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2DE2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   var BACK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DDEBF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-  var LOGO = '<a class="logo" href="/" aria-label="NewYear.app home"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><defs><radialGradient id="nyl-g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F4FFC4"/><stop offset=".45" stop-color="#AED456"/><stop offset="1" stop-color="#4F7F18"/></radialGradient><radialGradient id="nyl-p" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFC2D1"/><stop offset=".45" stop-color="#FF5C86"/><stop offset="1" stop-color="#9E1238"/></radialGradient></defs><path d="M12 6.4q.2-2.4 1.4-3.8" stroke="#C9A267" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M12.9 4c1.7-2.2 4.8-2.6 6.8-1.6-1.6 1.8-4.1 2.6-6.8 1.6z" fill="#7CC243"/><circle cx="6.4" cy="9.6" r="3.15" fill="url(#nyl-g)"/><circle cx="12" cy="9.6" r="3.15" fill="url(#nyl-p)"/><circle cx="17.6" cy="9.6" r="3.15" fill="url(#nyl-g)"/><circle cx="9.2" cy="14.6" r="3.15" fill="url(#nyl-p)"/><circle cx="14.8" cy="14.6" r="3.15" fill="url(#nyl-g)"/><circle cx="12" cy="19.6" r="3.15" fill="url(#nyl-p)"/><path d="M20.6 15.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#FFC548"/></svg><span>NewYear<em>.app</em></span></a>';
+  var LOGO = '<a class="logo" href="/" aria-label="NewYear.fun home"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><defs><radialGradient id="nyl-g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F4FFC4"/><stop offset=".45" stop-color="#AED456"/><stop offset="1" stop-color="#4F7F18"/></radialGradient><radialGradient id="nyl-p" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFC2D1"/><stop offset=".45" stop-color="#FF5C86"/><stop offset="1" stop-color="#9E1238"/></radialGradient></defs><path d="M12 6.4q.2-2.4 1.4-3.8" stroke="#C9A267" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M12.9 4c1.7-2.2 4.8-2.6 6.8-1.6-1.6 1.8-4.1 2.6-6.8 1.6z" fill="#7CC243"/><circle cx="6.4" cy="9.6" r="3.15" fill="url(#nyl-g)"/><circle cx="12" cy="9.6" r="3.15" fill="url(#nyl-p)"/><circle cx="17.6" cy="9.6" r="3.15" fill="url(#nyl-g)"/><circle cx="9.2" cy="14.6" r="3.15" fill="url(#nyl-p)"/><circle cx="14.8" cy="14.6" r="3.15" fill="url(#nyl-g)"/><circle cx="12" cy="19.6" r="3.15" fill="url(#nyl-p)"/><path d="M20.6 15.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#FFC548"/></svg><span>NewYear<em>.fun</em></span></a>';
 
   /* ---------------- sky ---------------- */
   function burst(x, y, r, c, n, delay, dur) {
@@ -187,7 +187,7 @@
   }
   function err(e) { var c = e && (e.code || e.error); if (c === 'limit' || c === 'slow_down') return 'Too many tries. Please wait a bit.'; if (c === 'cookies_blocked') return 'Please allow cookies for this site, then reload.'; if (c === 'bad_request' && /link|url/i.test((e && e.message) || '')) return 'Links are not allowed. Add a space after dots.'; if (c === 'duplicate') return 'You already sent this one.'; return 'Something went wrong. Please try again.'; }
   function share(url, text) {
-    if (navigator.share) { navigator.share({ title: 'NewYear.app', text: text, url: url }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: 'NewYear.fun', text: text, url: url }).catch(function () {}); return; }
     copy(url + '', 'Link copied. Paste it in your group chat!');
   }
   function copy(t, msg) {
@@ -444,7 +444,7 @@
     var sd = 12345; var rnd = function () { sd = (sd * 1103515245 + 12345) % 2147483648; return sd / 2147483648; }; for (var i = 0; i < 160; i++) { x.fillStyle = 'rgba(255,255,255,' + (.25 + rnd() * .6) + ')'; x.beginPath(); x.arc(rnd() * 1080, rnd() * 1920, 1 + rnd() * 1.5, 0, 7); x.fill(); }
     function fw(cx, cy, rr, col) { x.strokeStyle = col; x.lineWidth = 4; for (var k = 0; k < 24; k++) { var a = k / 24 * Math.PI * 2; x.globalAlpha = .7; x.beginPath(); x.moveTo(cx + Math.cos(a) * rr * .3, cy + Math.sin(a) * rr * .3); x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); x.stroke(); x.globalAlpha = 1; x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 5, 0, 7); x.fill(); } }
     fw(880, 300, 130, '#FFC548'); fw(150, 1500, 110, '#FF6FB5'); fw(950, 1580, 90, '#2DE2FF');
-    x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = '600 44px Unbounded, sans-serif'; x.fillText('NewYear', 80, 150); var wN = x.measureText('NewYear').width; x.fillStyle = '#2DE2FF'; x.fillText('.app', 80 + wN, 150);
+    x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = '600 44px Unbounded, sans-serif'; x.fillText('NewYear', 80, 150); var wN = x.measureText('NewYear').width; x.fillStyle = '#2DE2FF'; x.fillText('.fun', 80 + wN, 150);
     x.fillStyle = '#7F98AA'; x.font = '500 34px "JetBrains Mono", monospace'; x.fillText((S.b.name + '’s ' + YEAR + ' is').toUpperCase(), 80, 300);
     var name = ty ? ty.name : 'A fresh start', cols = ty && ty.cls === 'luck' ? ['#E8FFB0', '#9ED04A'] : ty && ty.cls === 'gold' ? ['#FFE29A', '#FFB020'] : ['#FFC2D1', '#FF6F91'];
     var tg = x.createLinearGradient(80, 0, 1000, 0); tg.addColorStop(0, cols[0]); tg.addColorStop(1, cols[1]); x.fillStyle = tg; x.font = '700 112px Unbounded, sans-serif';
@@ -461,10 +461,10 @@
     if (r) { x.fillStyle = '#C9DAE4'; x.font = '600 38px Manrope, sans-serif'; x.fillText('Grape Rush: ' + r.s + '/12 before the last chime', 80, y + 160); }
     var by = 1730; var cg = x.createLinearGradient(0, by, 0, by + 110); cg.addColorStop(0, '#FFCB5A'); cg.addColorStop(1, '#F5A114'); x.fillStyle = cg; x.beginPath(); x.roundRect ? x.roundRect(80, by, 600, 110, 55) : x.rect(80, by, 600, 110); x.fill();
     x.fillStyle = '#1B1203'; x.font = '600 40px Unbounded, sans-serif'; x.fillText('What’s your type?', 122, by + 70);
-    x.fillStyle = '#BFEFFF'; x.font = '500 30px "JetBrains Mono", monospace'; x.textAlign = 'right'; x.fillStyle = '#7F98AA'; x.font = '500 24px "JetBrains Mono", monospace'; x.fillText('SEARCH', 1000, by + 40); x.fillStyle = '#BFEFFF'; x.font = '700 34px "JetBrains Mono", monospace'; x.fillText('NewYear.App', 1000, by + 86); x.textAlign = 'left';
+    x.fillStyle = '#BFEFFF'; x.font = '500 30px "JetBrains Mono", monospace'; x.textAlign = 'right'; x.fillStyle = '#7F98AA'; x.font = '500 24px "JetBrains Mono", monospace'; x.fillText('SEARCH', 1000, by + 40); x.fillStyle = '#BFEFFF'; x.font = '700 34px "JetBrains Mono", monospace'; x.fillText('NewYear.fun', 1000, by + 86); x.textAlign = 'left';
     cv.toBlob(function (bl) {
       var f = new File([bl], 'my-' + YEAR + '-type.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: 'My ' + YEAR + ' is ' + name + '. What’s yours? Search NewYear.App' }).catch(function () {}); return; }
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: 'My ' + YEAR + ' is ' + name + '. What’s yours? Search NewYear.fun' }).catch(function () {}); return; }
       var a = d.createElement('a'); a.href = URL.createObjectURL(bl); a.download = f.name; d.body.appendChild(a); a.click(); a.remove(); toast('Image saved. Post it to your story!');
     }, 'image/png');
   }
@@ -488,7 +488,7 @@
       g.addColorStop(0, c[0]); g.addColorStop(.45, c[1]); g.addColorStop(1, c[2]); x.fillStyle = g; x.beginPath(); x.arc(p[0], p[1], 3.15, 0, 7); x.fill(); });
     x.fillStyle = '#FFC548'; x.beginPath(); x.moveTo(20.6, 15.2); x.lineTo(21.2, 16.7); x.lineTo(22.7, 17.3); x.lineTo(21.2, 17.9); x.lineTo(20.6, 19.4); x.lineTo(20, 17.9); x.lineTo(18.5, 17.3); x.lineTo(20, 16.7); x.closePath(); x.fill();
     x.restore(); X += sz * 1.3 + sz * .3;
-    x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = '700 ' + sz + 'px Unbounded, sans-serif'; x.fillText('NewYear', X, Y); var w = x.measureText('NewYear').width; x.fillStyle = '#2DE2FF'; x.fillText('.app', X + w, Y); }
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.font = '700 ' + sz + 'px Unbounded, sans-serif'; x.fillText('NewYear', X, Y); var w = x.measureText('NewYear').width; x.fillStyle = '#2DE2FF'; x.fillText('.fun', X + w, Y); }
   function cvRR(x, X, Y, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); }
   function cvFit(x, t, font, px, maxW) { do { x.font = font.replace('$', px); px -= 2; } while (x.measureText(t).width > maxW && px > 20); return px + 2; }
   // big bunch: loaded grapes in color, empty months as dashed outlines with the month name
@@ -535,7 +535,7 @@
     var url = location.host + '/g?t=' + S.id, py = 1600;
     cvRR(x, 80, py, 920, 120, 60); x.fillStyle = 'rgba(255,255,255,.06)'; x.fill(); x.strokeStyle = 'rgba(45,226,255,.5)'; x.lineWidth = 3; x.stroke();
     x.fillStyle = '#BFEFFF'; cvFit(x, url, '700 $px "JetBrains Mono", monospace', 40, 840); x.fillText(url, 540, py + 74);
-    x.fillStyle = '#9DB2C2'; x.font = '600 34px Manrope, sans-serif'; x.fillText('or search', 540 - 150, 1810); x.fillStyle = '#fff'; x.font = '700 38px "JetBrains Mono", monospace'; x.fillText('“NewYear.App”', 540 + 120, 1812);
+    x.fillStyle = '#9DB2C2'; x.font = '600 34px Manrope, sans-serif'; x.fillText('or search', 540 - 150, 1810); x.fillStyle = '#fff'; x.font = '700 38px "JetBrains Mono", monospace'; x.fillText('“NewYear.fun”', 540 + 120, 1812);
     x.textAlign = 'left';
     return cv;
   }
@@ -560,7 +560,7 @@
   function cardBlob(cb) { (CARD || inviteCanvas()).toBlob(cb, 'image/png'); }
   function cardShare() {
     var arm = cbArm(), u0 = location.origin + '/g?t=' + S.id + '&c=' + arm, url = W.GFS && GFS.shareUrl ? GFS.shareUrl(u0) : u0;
-    var txt = (arm === 'b' ? 'Pick a month of my ' + YEAR + ' and load a grape on NewYear.app 🍇 ' : 'Load one of my 12 grapes for ' + YEAR + ' on NewYear.app 🍇 ') + url;
+    var txt = (arm === 'b' ? 'Pick a month of my ' + YEAR + ' and load a grape on NewYear.fun 🍇 ' : 'Load one of my 12 grapes for ' + YEAR + ' on NewYear.fun 🍇 ') + url;
     FX('sh', 'card'); FX('sacard', dev()); reshared(); FX('kc', arm);
     cardBlob(function (bl) {
       var f = new File([bl], 'my-12-grapes-' + YEAR + '.png', { type: 'image/png' });
@@ -606,7 +606,7 @@
     FX('fv', dev()); if (IAB) FX('iab', 'f'); var ko = ls('ny-kc'); if (ko && ko.id === S.id) FX('kv', ko.c); if (S.b.v === 2) { FX('fav', dev()); ls('ny-fa', 1); } if (S.b.v === 3) { FX('fdv', dev()); ls('ny-fd', 1); }
     if (S.myG) { var mine = S.slots.filter(function (g) { return g && g.id === S.myG; })[0]; if (mine) return done(mine.m, mine.d.k); }
     if (c.n >= 12) {
-      return show('<div class="top">' + LOGO + '</div><h1 class="h1">' + esc(nm) + '’s bunch<br><span class="cyan">is full.</span></h1><p class="sub">All 12 grapes are loaded. Make your own on NewYear.app and let friends decide your ' + YEAR + '.</p>' +
+      return show('<div class="top">' + LOGO + '</div><h1 class="h1">' + esc(nm) + '’s bunch<br><span class="cyan">is full.</span></h1><p class="sub">All 12 grapes are loaded. Make your own on NewYear.fun and let friends decide your ' + YEAR + '.</p>' +
         '<div class="glass"><div class="hl"></div><div class="center">' + bunch(S.slots.map(function (g) { return { tone: g.d.k === 'love' ? 'red' : 'green', state: 'filled', off: 1 }; }), 58) + '</div></div>' +
         '<div class="grow"></div>' + turnDock(nm, '')); fillTurn(); return;
     }
@@ -615,7 +615,7 @@
       '<h1 class="h1"><span id="fn"></span> needs<br><span class="cyan">12 wishes.</span></h1><p class="sub">Pick an empty grape. Seal a wish inside.</p>' +
       '<div class="glass"><div class="hl"></div><div class="center">' + bunch(S.slots.map(function (g, i) { return g ? { tone: g.d.k === 'love' ? 'red' : 'green', state: 'filled', aria: MF[i] + ', taken' } : { state: i === F.m ? 'start' : 'pick', aria: MF[i] + (i === F.m ? ', selected' : ', empty') }; }), 62) + '</div>' +
       '<div class="center" style="margin-top:14px"><span class="tag" style="border:1px solid rgba(255,197,72,.55);background:rgba(255,197,72,.1);color:#FFC548;font-size:11px;padding:6px 12px;border-radius:14px">' + MF[F.m].toUpperCase() + '</span></div></div>' +
-      '<div class="grow"></div><div class="dock"><button class="cta" data-act="w">Load ' + MF[F.m] + ARROW + '</button><p class="note">Only <span id="fn2"></span> reads it · at midnight · NewYear.app</p>' +
+      '<div class="grow"></div><div class="dock"><button class="cta" data-act="w">Load ' + MF[F.m] + ARROW + '</button><p class="note">Only <span id="fn2"></span> reads it · at midnight · NewYear.fun</p>' +
       '<div class="center"><button class="linkbtn" data-act="report">Report</button></div></div>');
     $('#fn').textContent = nm; $('#fn2').textContent = nm;
   }
@@ -744,7 +744,7 @@
       '<div class="glass tight"><div class="hl"></div><textarea class="field" id="rt" maxlength="140" placeholder="A moment from their ' + RY + ' you’ll remember (optional)" aria-label="A moment you remember"></textarea>' +
       '<div class="row sep" style="margin-top:12px;padding-top:12px"><span class="cnt" id="rc">0 / 140</span><input class="field" id="rf" maxlength="20" placeholder="Your name" aria-label="Your name" autocomplete="given-name" style="width:55%;min-height:40px;padding:8px 12px;font-size:15px;text-align:right"></div>' +
       '<div class="err" id="rer" role="alert"></div></div>' +
-      '<div class="grow"></div><div class="dock"><button class="cta" data-act="Rsend">Send my word' + ARROW + '</button><p class="note">My ' + RY + ', by my friends · NewYear.app</p>' +
+      '<div class="grow"></div><div class="dock"><button class="cta" data-act="Rsend">Send my word' + ARROW + '</button><p class="note">My ' + RY + ', by my friends · NewYear.fun</p>' +
       '<div class="center"><button class="linkbtn" data-act="Rreport">Report</button></div></div>');
     $('#rn').textContent = nm; $('#rn2').textContent = nm;
     var rt = $('#rt'), rf = $('#rf'); rt.value = RF.text; rf.value = RF.from || ls('ny-from') || '';
@@ -794,7 +794,7 @@
       '<h1 class="h1">Your ' + RY + ',<br><span class="cyan">by your friends.</span></h1><p class="sub">Friends sum up your year in one word and a moment they remember. You get a recap card to post.</p>' +
       '<div class="glass tight"><div class="hl"></div><label class="label" for="rnm">Your first name</label><input class="field" id="rnm" maxlength="20" autocomplete="given-name" placeholder="Your name" style="margin-top:8px"><div class="err" id="rser" role="alert"></div></div>' +
       (mine ? '<div class="center"><a class="pill ghost" href="/r?t=' + mine.id + '">Open my recap</a></div>' : '') +
-      '<div class="grow"></div><div class="dock"><button class="cta" data-act="Rmake">Get my ' + RY + ' recap' + ARROW + '</button><p class="note">Free · no sign-up · NewYear.app</p></div>');
+      '<div class="grow"></div><div class="dock"><button class="cta" data-act="Rmake">Get my ' + RY + ' recap' + ARROW + '</button><p class="note">Free · no sign-up · NewYear.fun</p></div>');
     var i = $('#rnm'); i.value = ls('ny-from') || '';
   }
   function rCanvas() {
@@ -819,7 +819,7 @@
     var url = location.host + '/r?t=' + RS.id, py = 1600;
     cvRR(x, 80, py, 920, 120, 60); x.fillStyle = 'rgba(255,255,255,.06)'; x.fill(); x.strokeStyle = 'rgba(45,226,255,.5)'; x.lineWidth = 3; x.stroke();
     x.fillStyle = '#BFEFFF'; cvFit(x, url, '700 $px "JetBrains Mono", monospace', 40, 840); x.fillText(url, 540, py + 74);
-    x.fillStyle = '#9DB2C2'; x.font = '600 34px Manrope, sans-serif'; x.fillText('or search', 540 - 150, 1810); x.fillStyle = '#fff'; x.font = '700 38px "JetBrains Mono", monospace'; x.fillText('“NewYear.App”', 540 + 120, 1812);
+    x.fillStyle = '#9DB2C2'; x.font = '600 34px Manrope, sans-serif'; x.fillText('or search', 540 - 150, 1810); x.fillStyle = '#fff'; x.font = '700 38px "JetBrains Mono", monospace'; x.fillText('“NewYear.fun”', 540 + 120, 1812);
     x.textAlign = 'left';
     return cv;
   }
@@ -838,7 +838,7 @@
   }
   function rURL() { var u = location.origin + '/r?t=' + RS.id; return W.GFS && GFS.shareUrl ? GFS.shareUrl(u) : u; }
   function rShare() {
-    var url = rURL(), txt = 'Sum up my ' + RY + ' in one word on NewYear.app ✨ ' + url;
+    var url = rURL(), txt = 'Sum up my ' + RY + ' in one word on NewYear.fun ✨ ' + url;
     FX('rsh', 'card');
     (RCARD || rCanvas()).toBlob(function (bl) {
       var f = new File([bl], 'my-' + RY + '-recap.png', { type: 'image/png' });
@@ -906,7 +906,7 @@
     if (a === 'c1') return create1();
     if (a === 'make') return make();
     if (a === 'send' || a === 'sharefr' || a === 'copy' || a === 'okey') { FX('sh', a); FX('sa' + a.slice(0, 4), dev()); if (a !== 'okey' && a !== 'sharefr') reshared(); }
-    if (a === 'send' || a === 'sharefr') return share(sURL(S.id), a === 'send' ? 'Load one of my 12 grapes for ' + YEAR + ' on NewYear.app 🍇 Your wish stays sealed till midnight.' : 'Load one of ' + S.b.name + '’s 12 grapes for ' + YEAR + ' on NewYear.app 🍇');
+    if (a === 'send' || a === 'sharefr') return share(sURL(S.id), a === 'send' ? 'Load one of my 12 grapes for ' + YEAR + ' on NewYear.fun 🍇 Your wish stays sealed till midnight.' : 'Load one of ' + S.b.name + '’s 12 grapes for ' + YEAR + ' on NewYear.fun 🍇');
     if (a === 'copy') return copy(sURL(S.id), 'Link copied. Paste it in your group chat!');
     if (a === 'okey') ls('ny-ok-' + S.id, 1);
     if (a === 'okey') { return GFS.rec.ownerKey(GAME, S.id).then(function (k) { copy(location.origin + '/g?t=' + S.id + '#own=' + k, 'Owner link copied. Keep it private: it opens your grapes on any phone.'); }).catch(function () { toast('Could not make an owner link. Try again.'); }); }
