@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f5eb">
+  <meta name="description" content="Twelve wishes from your favorite people, sealed until the first moment of the new year.">
+  <title>Midnight Orchard · A New Year's ritual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Midnight Orchard home">
+        <span class="brand-mark" aria-hidden="true">✷</span> Midnight Orchard
+      </a>
+      <nav class="header-actions" aria-label="Main">
+        <a href="/#ritual">The ritual</a>
+        <button class="button button-small button-secondary" type="button" data-action="my-boards">My boards</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="landing" hidden>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A NEW YEAR'S RITUAL</p>
+          <h1 id="hero-title">Twelve grapes.<br><em>One midnight.</em></h1>
+          <p class="hero-description">Gather twelve wishes from your favorite people. At midnight, open one for every month of the year ahead.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-action="create">Start my board</button>
+            <button class="button button-secondary" type="button" data-action="demo">Try a preview</button>
+          </div>
+          <p class="hero-note">Free to make and share. No account needed for a board.</p>
+        </div>
+        <figure class="hero-art">
+          <img src="/hero.jpg" alt="A still life of green and red grapes on golden paper" width="900" height="1125" fetchpriority="high">
+          <figcaption class="art-caption">A little luck, a little love.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature-band" id="ritual" aria-label="The ritual">
+      <div class="wrap feature-grid">
+        <article class="feature-card feature-dark">
+          <span class="feature-index" aria-hidden="true">✦</span>
+          <h2>Plant a wish</h2>
+          <p>Make a board with one grape for each month, then send the link to your people.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index" aria-hidden="true">❋</span>
+          <h2>Seal it up</h2>
+          <p>Friends choose a month and leave a little luck in green or a little love in red.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index" aria-hidden="true">☾</span>
+          <h2>Meet at midnight</h2>
+          <p>Open your twelve wishes to the sound of the chimes and see what kind of year you gathered.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap year-types" aria-labelledby="type-heading">
+      <div class="section-heading">
+        <p class="eyebrow">THE COLORS</p>
+        <h2 id="type-heading">A little luck,<br><em>a little love.</em></h2>
+        <p>Green wishes are for new adventures and big plans. Red wishes are for the people who make the year yours. The red count sets your year type.</p>
+      </div>
+      <div class="type-grid">
+        <article><span>0–2 red</span><h3>Fresh Paths</h3></article>
+        <article><span>3–5 red</span><h3>In Bloom</h3></article>
+        <article><span>6 red</span><h3>Perfect Pairing</h3></article>
+        <article><span>7–9 red</span><h3>Full House</h3></article>
+        <article><span>10–12 red</span><h3>Open Heart</h3></article>
+      </div>
+    </section>
+
+    <section class="section wrap faq" id="questions">
+      <div class="section-heading">
+        <p class="eyebrow">THE COUNTDOWN</p>
+        <h2>Before midnight</h2>
+      </div>
+      <details><summary>Why twelve grapes?</summary><p>Midnight Orchard is inspired by the Spanish New Year tradition of eating twelve grapes at midnight, one with each chime and one for every month ahead.</p></details>
+      <details><summary>Whose midnight is it?</summary><p>Your board opens at the start of January 1 in the time zone you choose when you create it.</p></details>
+      <details><summary>Who can read the wishes?</summary><p>The board shows who wrote each wish. The text stays sealed until the board opens. Anyone with the board link can read the wishes after midnight.</p></details>
+      <details><summary>What if I miss the chimes?</summary><p>Your wishes will be waiting when you return. You can read them or replay the chimes anytime after the board opens.</p></details>
+      <details><summary>What if my board isn't full?</summary><p>The chimes still run for every month and the wishes you gathered will open as usual.</p></details>
+    </section>
+
+    <section class="section wrap comments" id="guestbook" aria-labelledby="guest-heading">
+      <div class="section-heading">
+        <p class="eyebrow">THE GUEST BOOK</p>
+        <h2 id="guest-heading">A toast to what's next</h2>
+        <p>Leave a public note for the orchard.</p>
+      </div>
+      <form id="comment-form" class="comment-form form-stack">
+        <label>Display name<input name="author" required maxlength="48" autocomplete="nickname"></label>
+        <label>Your note<textarea name="message" required maxlength="500" rows="3"></textarea></label>
+        <input name="parentId" type="hidden">
+        <p class="field-hint" id="reply-context" hidden></p>
+        <div class="board-actions">
+          <button class="button button-primary" type="submit">Post note</button>
+          <button class="button button-plain" data-action="cancel-reply" type="button" hidden>Cancel reply</button>
+        </div>
+        <p class="status" role="status" hidden></p>
+      </form>
+      <div id="comment-list" class="comment-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <main id="workspace" class="section wrap workspace" hidden>
+    <div id="board-view" class="board-view"></div>
+  </main>
+
+  <main id="information" class="section wrap workspace" hidden></main>
+
+  <footer class="footer">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span aria-hidden="true">✷</span> Midnight Orchard</a>
+      <nav aria-label="Resources"><a href="/help">Help</a><a href="/privacy">Privacy</a></nav>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title"></dialog>
+  <p class="sr-only" id="announcer" role="status"></p>
+</body>
+</html>

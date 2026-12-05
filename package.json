@@ -1,0 +1,13 @@
+{
+  "name": "midnight-orchard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An original New Year wish garden, built as one Worker with D1 storage.",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node preview.mjs",
+    "dev": "node preview.mjs --watch"
+  }
+}
