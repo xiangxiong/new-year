@@ -4,5 +4,13 @@
   "compatibility_date": "2026-12-01",
   "observability": {
     "enabled": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "new-year-db",
+      "database_id": "bf792b33-cad1-474a-9e9a-a9404cc8c690",
+      "migrations_dir": "drizzle"
+    }
+  ]
 }
