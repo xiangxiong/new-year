@@ -4,6 +4,29 @@ import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
+const tagManagerOrigin = 'https://www.googletagmanager.com';
+const analyticsOrigin = 'https://*.google-analytics.com';
+const tagManagerInit = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
+const tagManagerMarkup = `<script async src="${tagManagerOrigin}/gtm.js?id=GTM-5844TVSP"></script>
+<script>${tagManagerInit}</script>`;
+const tagManagerHash = createHash('sha256').update(tagManagerInit).digest('base64');
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' ${tagManagerOrigin} 'sha256-${tagManagerHash}'`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  `img-src 'self' data: ${tagManagerOrigin} ${analyticsOrigin}`,
+  "font-src 'self' https://fonts.gstatic.com",
+  `connect-src 'self' ${tagManagerOrigin} ${analyticsOrigin} https://*.google.com`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -26,12 +49,17 @@ async function collect(directory, assets) {
       await collect(filename, assets);
       continue;
     }
-    if (!item.isFile() || !types[extname(item.name).toLowerCase()]) continue;
-    const bytes = await readFile(filename);
+    const extension = extname(item.name).toLowerCase();
+    if (!item.isFile() || !types[extension]) continue;
+    let bytes = await readFile(filename);
+    if (extension === '.html') {
+      const html = bytes.toString('utf8').replace(/<head\b[^>]*>/i, head => head + '\n' + tagManagerMarkup);
+      bytes = Buffer.from(html);
+    }
     const path = '/' + relative(join(root, 'public'), filename).split(sep).join('/');
     assets[path] = {
       data: bytes.toString('base64'),
-      type: types[extname(item.name).toLowerCase()],
+      type: types[extension],
       length: bytes.length,
       etag: '"' + createHash('sha256').update(bytes).digest('hex').slice(0, 32) + '"',
     };
@@ -51,9 +79,10 @@ export async function build() {
   }
   const parityRoute = parity.replace(/^export (?=async function routeParityApi\()/m, '');
   const worker = `${api}\n\nconst __parityRoute = (() => {\n${parityRoute}\nreturn routeParityApi;\n})();\n` +
-    `const __orchardAssets = ${JSON.stringify(assets)};\n` + String.raw`
+    `const __orchardAssets = ${JSON.stringify(assets)};\n` +
+    `const __orchardCsp = ${JSON.stringify(contentSecurityPolicy)};\n` + String.raw`
 const __orchardSecurity = {
-  'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+  'content-security-policy': __orchardCsp,
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-frame-options': 'DENY',
