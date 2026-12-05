@@ -16,14 +16,14 @@ if (databasePath !== ':memory:') await mkdir(dirname(databasePath), { recursive:
 const sqlite = new DatabaseSync(databasePath);
 sqlite.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
 
-// Keep migration state in the same SQLite file as the app data.
+const migrations = ['0000_orchard.sql', '0001_newyear_parity.sql', '0002_newyear_extras.sql'];
 const schemaVersion = sqlite.prepare('PRAGMA user_version').get().user_version;
-if (schemaVersion < 1) {
-  const migration = await readFile(join(root, 'drizzle', '0000_orchard.sql'), 'utf8');
+for (let index = schemaVersion; index < migrations.length; index++) {
+  const migration = await readFile(join(root, 'drizzle', migrations[index]), 'utf8');
   sqlite.exec('BEGIN IMMEDIATE');
   try {
     sqlite.exec(migration);
-    sqlite.exec('PRAGMA user_version = 1; COMMIT;');
+    sqlite.exec(`PRAGMA user_version = ${index + 1}; COMMIT;`);
   } catch (error) {
     sqlite.exec('ROLLBACK');
     throw error;
@@ -76,6 +76,9 @@ const env = {
     },
   },
 };
+const fixedTime = process.env.PARITY_TEST_NOW ? Date.parse(process.env.PARITY_TEST_NOW) : null;
+if (fixedTime !== null && !Number.isFinite(fixedTime)) throw new Error('PARITY_TEST_NOW must be an ISO date.');
+const context = fixedTime === null ? undefined : { parityNow: () => fixedTime };
 
 let worker;
 const watchers = [];
@@ -107,7 +110,7 @@ const server = createServer(async (incoming, outgoing) => {
       headers,
       body: incoming.method === 'GET' || incoming.method === 'HEAD' ? undefined : Buffer.concat(chunks),
     });
-    const response = await worker.fetch(request, env);
+    const response = await worker.fetch(request, env, context);
     response.headers.forEach((value, name) => {
       if (name !== 'set-cookie') outgoing.setHeader(name, value);
     });
@@ -154,6 +157,7 @@ if (process.argv.includes('--watch')) {
   };
   watchers.push(watch(join(root, 'public'), { recursive: true }, schedule));
   watchers.push(watch(join(root, 'api.mjs'), schedule));
+  watchers.push(watch(join(root, 'parity-api.mjs'), schedule));
   console.log('Watching public/ and api.mjs; refresh the browser after a rebuild.');
 }
 

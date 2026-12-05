@@ -2,6 +2,8 @@
   "version": "7",
   "dialect": "sqlite",
   "entries": [
-    { "idx": 0, "version": "6", "when": 1796457600000, "tag": "0000_orchard", "breakpoints": true }
+    { "idx": 0, "version": "6", "when": 1796457600000, "tag": "0000_orchard", "breakpoints": true },
+    { "idx": 1, "version": "6", "when": 1796457601000, "tag": "0001_newyear_parity", "breakpoints": true },
+    { "idx": 2, "version": "6", "when": 1796457602000, "tag": "0002_newyear_extras", "breakpoints": true }
   ]
 }

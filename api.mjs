@@ -1,7 +1,7 @@
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const KEY = /^[0-9a-f]{64}$/;
 const DAY = 86_400_000;
-const MAX_BODY = 8192;
+const MAX_BODY = 16_384;
 const REPORTED_MESSAGE = 'This orchard is temporarily hidden after being reported.';
 
 class RequestError extends Error {
@@ -309,7 +309,7 @@ async function createSupportTicket(request, db, now) {
   const subject = body.subject == null || body.subject === ''
     ? 'Orchard question'
     : checkedText(body.subject, 'Subject', 100);
-  const message = checkedText(body.message, 'Question', 2000);
+  const message = checkedText(body.message, 'Question', 4000);
   let email = null;
   if (body.email != null && body.email !== '') {
     email = checkedText(body.email, 'Email address', 254);

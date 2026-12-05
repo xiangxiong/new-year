@@ -1,0 +1,255 @@
+{
+  "scope": "Local derivative reference only; captured originals were not modified.",
+  "routes": {
+    "/": {
+      "template": "home.html",
+      "main_id": "app",
+      "main_class": "app",
+      "data_view": "home"
+    },
+    "/support": {
+      "template": "support.html",
+      "main_id": "app",
+      "main_class": "app",
+      "data_view": "support"
+    },
+    "/privacy-policy": {
+      "template": "privacy.html",
+      "main_id": "app-page",
+      "main_class": "prose",
+      "data_view": null
+    },
+    "/g": {
+      "template": "bunch.html",
+      "main_id": "app",
+      "main_class": "app",
+      "data_view": "bunch",
+      "query": "t=<6–16 lowercase alphanumeric record id>",
+      "record_specific_metadata": "None in captured visitor HTML. The page uses a generic title, canonical /g and the shared OG image; no QA name/id/url was copied into the template.",
+      "placeholders_required": []
+    },
+    "/r": {
+      "template": "recap.html",
+      "main_id": "app",
+      "main_class": "app",
+      "data_view": "recap",
+      "scope": "Captured public entry template; dynamic behavior is provided by the existing owned script and separately implemented local compatibility/backend layer."
+    }
+  },
+  "body_flags": [],
+  "script_order": [
+    "/reference/gf-compat.js",
+    "/reference/app.js",
+    "/reference/reference-extras.js"
+  ],
+  "compatibility_shim": "Reserved for another agent; not created or modified here. It must implement the observed GFS interface and comments/support form bindings locally.",
+  "removed_scripts": {
+    "home.html": [
+      "inline-error-monitor",
+      "inline-analytics",
+      "https://www.pvuv.ai/f.js",
+      "/_p/sdk.js",
+      "/_s/rt.js"
+    ],
+    "support.html": [
+      "inline-error-monitor",
+      "inline-analytics",
+      "https://www.pvuv.ai/f.js",
+      "/_p/sdk.js",
+      "/_s/rt.js"
+    ],
+    "privacy.html": [
+      "inline-error-monitor",
+      "inline-analytics",
+      "https://www.pvuv.ai/f.js",
+      "/_p/sdk.js",
+      "/_s/rt.js"
+    ],
+    "bunch.html": [
+      "inline-error-monitor",
+      "inline-analytics",
+      "https://www.pvuv.ai/f.js",
+      "/_p/sdk.js",
+      "/_s/rt.js"
+    ]
+  },
+  "external_resources": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
+      "purpose": "Original live Google Fonts stylesheet retained; browser loads font files normally.",
+      "documentation": "https://developers.google.com/fonts/"
+    }
+  ],
+  "unobserved_templates": [
+    "Record-specific recap interactions beyond the public entry rely on separately reimplemented local behavior; original record-specific recap DOM has not been captured."
+  ],
+  "observed_app_router": {
+    "bunch": "main#app[data-view=bunch], query t validates lowercase alphanumeric 6–16 characters",
+    "recap": "main#app[data-view=recap]",
+    "support": "main#app[data-view=support]; site script skips route rendering; shared runtime originally bound form",
+    "privacy": "main#app-page; site script initializes sky and returns before app routing"
+  },
+  "files": [
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/share.67d19281a1.png",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/share.67d19281a1.png",
+      "sha256": "67d19281a1dda31fafb5cb750d6094d4e9d8d95501879f55a4cddabcb5303bc0",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/favicon.e042a66b2c.ico",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/favicon.e042a66b2c.ico",
+      "sha256": "e042a66b2cf607188925875ea4610e029e85b2845baf087e06a1c37e1ca2c90e",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/newyear.app/_a/icon.4c9f527bc3.svg",
+      "source_url": "https://newyear.app/_a/icon.4c9f527bc3.svg",
+      "sha256": "4c9f527bc33d7e8a61bd388d0ca2e4618d459982bf4dd0138235b29b1c008d83",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/icon-96.40d0b56eac.png",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/icon-96.40d0b56eac.png",
+      "sha256": "40d0b56eac5dabf9e277efe04b33bb3ffda99b7fd5677062e2bf6b036db58bab",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/icon-192.1864fc6b65.png",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/icon-192.1864fc6b65.png",
+      "sha256": "1864fc6b65a4394d715cbda08030acd5c9aae59bed99d2ebdd9ea566c46191d0",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/icon-180.c0469374fe.png",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/icon-180.c0469374fe.png",
+      "sha256": "c0469374fe3b2c7d42847478d943cacb7728710160cb9a7467282c950c3dd673",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/ny-step-1.60be47fd80.webp",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/ny-step-1.60be47fd80.webp",
+      "sha256": "60be47fd80bf609fb25d7bd22093a54e0f36e6cd19581280bc1df489b87f50a3",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/ny-step-2.b76431222e.webp",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/ny-step-2.b76431222e.webp",
+      "sha256": "b76431222e7d7e6486393eae1b9a470e6a709294809f6a58013fbb79c14609d1",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/ny-step-3.a3b94fe9f3.webp",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/ny-step-3.a3b94fe9f3.webp",
+      "sha256": "a3b94fe9f3c173840652b693040396d567373da0ca335c0e8516b9948b82962a",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/ny-step-4.aee3a1bb05.webp",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/ny-step-4.aee3a1bb05.webp",
+      "sha256": "aee3a1bb0549ad20e2fcf2ef2e2dc7f625c93187c441b96355077e4c3b780cde",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/ny-board.56f899795f.webp",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/ny-board.56f899795f.webp",
+      "sha256": "56f899795fb873fe5bdd7b34aa91fbee2d6d0546b5657008621dcba5cb98fe61",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/img.newyear.app/s_0d3n3629243l3r/ny-lucky.01f6443139.webp",
+      "source_url": "https://img.newyear.app/s_0d3n3629243l3r/ny-lucky.01f6443139.webp",
+      "sha256": "01f6443139b634376897e3fffd135f3ad6a613cb971eba87ab5b3de6c733b361",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "assets/newyear.app/_a/earth.07d31c6f1c.svg",
+      "source_url": "https://newyear.app/_a/earth.07d31c6f1c.svg",
+      "sha256": "07d31c6f1c2348498ac4fe8f939e51d0988b55adc7861afaee3f43b43c66b769",
+      "kind": "owned-graphic"
+    },
+    {
+      "path": "app.js",
+      "source_url": "https://newyear.app/_s/d4330ff17ed2.js",
+      "sha256": "d4330ff17ed2e4389a44438b0f8cdf046b687a4500a7587b56ff46039d5b462e",
+      "kind": "owned-site-specific-script"
+    },
+    {
+      "path": "home.html",
+      "source_path": "pages/index.html",
+      "sha256": "38adac23f99f957a9d5eeb723cd3bb4d18f8fcce3ac0cf7fc7f123984f51158c",
+      "kind": "local-reference-template"
+    },
+    {
+      "path": "support.html",
+      "source_path": "pages/support.html",
+      "sha256": "5371cba39f0281a3a664487909d20134a14404b874001f776fe50184cddd1162",
+      "kind": "local-reference-template"
+    },
+    {
+      "path": "privacy.html",
+      "source_path": "pages/privacy-policy.html",
+      "sha256": "3640457f133bf09f1dcfe81d5b14cc37b8b4778568f063d0c9f7a53627a19833",
+      "kind": "local-reference-template"
+    },
+    {
+      "path": "bunch.html",
+      "source_path": "pages/bunch-qa-raw.html",
+      "sha256": "da49bec54453393408230db75181efbe8e6306b498c00cd6413b821e738763db",
+      "kind": "local-reference-template"
+    },
+    {
+      "path": "recap.html",
+      "kind": "local-reference-template",
+      "sha256": "f0f697c68ae8df2c81cfca6772a13412455437fd3c137066140976c554338e96",
+      "source_path": "pages/recap-entry.html"
+    },
+    {
+      "path": "reference-extras.js",
+      "kind": "local-integration-script",
+      "sha256": "c39eb750f3546d47b9acb0043361479c5d29a98cbeaaaaee096fa4f5422aea01"
+    }
+  ],
+  "verification": {
+    "originals_unchanged": 22,
+    "non_script_template_content_preserved": true,
+    "local_asset_references_resolve_except_reserved_shim": true,
+    "site_specific_script_unchanged": true,
+    "origin_writes_or_credentials_included": false,
+    "bunch_template_contains_qa_record_name_or_id": false
+  },
+  "recap_entry_observation": {
+    "source_path": "pages/recap-entry.html",
+    "http_status": 200,
+    "main_id": "app",
+    "main_class": "app",
+    "data_view": "recap",
+    "body_flags": [],
+    "record_id_in_request": false,
+    "backend_semantics_implemented": false
+  },
+  "local_extras": {
+    "comments": "Existing original comment form/template selectors call only same-origin /api/comments. Replies attach to root comments; all author/message values are rendered with textContent.",
+    "support": "Only own receipt IDs/keys are stored locally. Private fragments restore receipts, and requests authenticate with x-support-key. Existing ticket classes show the submitted message and the operator reply. No email is sent.",
+    "differences": [
+      "Support follow-up submissions within an existing ticket are not rendered because the available API exposes an initial message and one operator reply.",
+      "A local Refresh replies control and a Copy private link control support receipt recovery and response checks.",
+      "Original shared runtime/analytics/CAPTCHA providers are absent; locally configured API access rules remain authoritative."
+    ],
+    "duplicate_boot_guard": true,
+    "validation": {
+      "syntax_check": true,
+      "real_browser_dom_mock_tests_passed": [
+        "safe comments and text escaping",
+        "root reply binding and form restoration",
+        "safe support message rendering",
+        "receipt storage and private fragment",
+        "x-support-key authenticated reads",
+        "safe operator reply rendering and refresh",
+        "duplicate injection boot guard",
+        "same-origin API calls only"
+      ],
+      "fixtures": "Isolated in-memory mocks on a separate local port; no shared comments or support data were written."
+    }
+  }
+}
