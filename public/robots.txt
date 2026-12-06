@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://new-year.xx0903041.workers.dev/sitemap.xml
+Sitemap: https://newyear.games/sitemap.xml
